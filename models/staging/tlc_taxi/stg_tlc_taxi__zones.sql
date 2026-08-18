@@ -13,6 +13,20 @@ renamed as (
 
     from source
 
+),
+
+deduplicated as (
+
+    -- a tabela fonte tem múltiplas linhas por zona quando a zona é composta
+    -- por mais de um polígono geográfico (ex.: ilhas). Como não usamos a
+    -- geometria neste projeto, aplicamos distinct nos atributos textuais.
+    select distinct
+        zone_id,
+        zone_name,
+        borough
+
+    from renamed
+
 )
 
-select * from renamed
+select * from deduplicated
