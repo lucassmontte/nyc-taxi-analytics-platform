@@ -1,5 +1,3 @@
-version: 2
-
 models:
   - name: fct_trips
     description: >
@@ -16,26 +14,30 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['yellow', 'green']
+              arguments:
+                values: ['yellow', 'green']
       - name: pickup_location_id
         tests:
           - relationships:
-              to: ref('dim_zone')
-              field: zone_id
+              arguments:
+                to: ref('dim_zone')
+                field: zone_id
               config:
                 severity: warn
       - name: dropoff_location_id
         tests:
           - relationships:
-              to: ref('dim_zone')
-              field: zone_id
+              arguments:
+                to: ref('dim_zone')
+                field: zone_id
               config:
                 severity: warn
       - name: payment_type
         tests:
           - relationships:
-              to: ref('dim_payment_type')
-              field: payment_type_id
+              arguments:
+                to: ref('dim_payment_type')
+                field: payment_type_id
               config:
                 severity: warn
       - name: total_amount

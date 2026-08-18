@@ -1,5 +1,3 @@
-version: 2
-
 models:
   - name: stg_tlc_taxi__yellow_trips
     description: Corridas de Yellow Taxi limpas e renomeadas, prontas para o union com Green Taxi.
@@ -8,14 +6,16 @@ models:
         description: Tipo de serviço ('yellow' ou 'green').
         tests:
           - accepted_values:
-              values: ['yellow']
+              arguments:
+                values: ['yellow']
       - name: pickup_datetime
         tests:
           - not_null
       - name: payment_type
         tests:
           - accepted_values:
-              values: ['1', '2', '3', '4', '5', '6']
+              arguments:
+                values: ['1', '2', '3', '4', '5', '6']
               config:
                 severity: warn
 
@@ -26,7 +26,8 @@ models:
         description: Tipo de serviço ('yellow' ou 'green').
         tests:
           - accepted_values:
-              values: ['green']
+              arguments:
+                values: ['green']
       - name: pickup_datetime
         tests:
           - not_null
