@@ -8,6 +8,7 @@ models:
         description: Tipo de serviço ('yellow' ou 'green').
         tests:
           - accepted_values:
+          arguments:
               values: ['yellow']
       - name: pickup_datetime
         tests:
@@ -15,6 +16,7 @@ models:
       - name: payment_type
         tests:
           - accepted_values:
+          arguments:
               values: ['1', '2', '3', '4', '5', '6']
               config:
                 severity: warn
@@ -26,6 +28,7 @@ models:
         description: Tipo de serviço ('yellow' ou 'green').
         tests:
           - accepted_values:
+          arguments:
               values: ['green']
       - name: pickup_datetime
         tests:

@@ -16,10 +16,12 @@ models:
         tests:
           - not_null
           - accepted_values:
+          arguments:
               values: ['yellow', 'green']
       - name: pickup_location_id
         tests:
           - relationships:
+          arguments:
               to: ref('dim_zone')
               field: zone_id
               config:
@@ -27,6 +29,7 @@ models:
       - name: dropoff_location_id
         tests:
           - relationships:
+          arguments:
               to: ref('dim_zone')
               field: zone_id
               config:
@@ -34,6 +37,7 @@ models:
       - name: payment_type
         tests:
           - relationships:
+          arguments:
               to: ref('dim_payment_type')
               field: payment_type_id
               config:
