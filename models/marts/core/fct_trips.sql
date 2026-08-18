@@ -1,7 +1,7 @@
 {{
     config(
-        materialized='table',
-        cluster_by=['pickup_date', 'service_type', 'pickup_location_id']
+        materialized='view',
+        alias='fct_taxi_trips'
     )
 }}
 

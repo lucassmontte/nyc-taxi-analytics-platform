@@ -21,7 +21,7 @@ unioned as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['service_type', 'vendor_id', 'pickup_datetime', 'dropoff_datetime', 'pickup_location_id']) }} as trip_id,
+        {{ dbt_utils.generate_surrogate_key(['service_type', 'vendor_id', 'pickup_datetime', 'dropoff_datetime', 'pickup_location_id', 'dropoff_location_id', 'trip_distance']) }} as trip_id,
         service_type,
         vendor_id,
         pickup_datetime,
@@ -48,6 +48,9 @@ final as (
     where trip_distance > 0
       and trip_distance < 200
       and timestamp_diff(dropoff_datetime, pickup_datetime, second) between 30 and 21600
+      -- remove registros de estorno/cancelamento financeiro (mesma corrida, valores espelhados
+      -- em negativo), identificados durante a validação de qualidade de dados
+      and total_amount >= 0
 
 )
 
