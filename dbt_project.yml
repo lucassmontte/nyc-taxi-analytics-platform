@@ -18,7 +18,7 @@ clean-targets:
 vars:
   taxi_data_year: 2022
   taxi_start_month: 1
-  taxi_end_month: 6
+  taxi_end_month: 3
 
 models:
   nyc_taxi_analytics_platform:
