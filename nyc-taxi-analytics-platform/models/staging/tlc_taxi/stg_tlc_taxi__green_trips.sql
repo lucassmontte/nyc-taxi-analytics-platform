@@ -1,0 +1,39 @@
+with source as (
+
+    select * from {{ source('tlc_taxi', 'tlc_green_trips_2022') }}
+
+),
+
+renamed as (
+
+    select
+        'green' as service_type,
+        vendor_id,
+        pickup_datetime,
+        dropoff_datetime,
+        cast(passenger_count as int64) as passenger_count,
+        trip_distance,
+        rate_code,
+        store_and_fwd_flag,
+        payment_type,
+        fare_amount,
+        extra,
+        mta_tax,
+        tip_amount,
+        tolls_amount,
+        imp_surcharge,
+        airport_fee,
+        total_amount,
+        pickup_location_id,
+        dropoff_location_id,
+        trip_type,
+        ehail_fee
+
+    from source
+    where pickup_datetime is not null
+      and dropoff_datetime is not null
+      and dropoff_datetime > pickup_datetime
+
+)
+
+select * from renamed

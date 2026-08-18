@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: >
+      Tabela fato com uma linha por corrida de táxi (Yellow + Green), particionada
+      mensalmente por pickup_date e clusterizada por service_type e pickup_location_id
+      para otimizar custo e performance de consultas no BigQuery.
+    columns:
+      - name: trip_id
+        description: Chave substituta (surrogate key) única da corrida.
+        tests:
+          - unique
+          - not_null
+      - name: service_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['yellow', 'green']
+      - name: pickup_location_id
+        tests:
+          - relationships:
+              to: ref('dim_zone')
+              field: zone_id
+              config:
+                severity: warn
+      - name: dropoff_location_id
+        tests:
+          - relationships:
+              to: ref('dim_zone')
+              field: zone_id
+              config:
+                severity: warn
+      - name: payment_type
+        tests:
+          - relationships:
+              to: ref('dim_payment_type')
+              field: payment_type_id
+              config:
+                severity: warn
+      - name: total_amount
+        tests:
+          - not_null
+
+  - name: dim_zone
+    description: Dimensão de zonas geográficas de táxi de NYC.
+    columns:
+      - name: zone_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Dimensão de datas cobrindo todo o ano de 2022.
+    columns:
+      - name: date_day
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_payment_type
+    description: Dimensão estática dos tipos de pagamento, baseada no dicionário oficial da TLC.
+    columns:
+      - name: payment_type_id
+        tests:
+          - unique
+          - not_null
