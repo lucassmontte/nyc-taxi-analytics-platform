@@ -3,14 +3,14 @@ version: 2
 sources:
   - name: tlc_taxi
     description: >
-      Dados públicos da NYC Taxi & Limousine Commission (TLC), disponibilizados
-      pelo Google Cloud como dataset público no BigQuery.
+      Public data from the NYC Taxi & Limousine Commission (TLC), made available
+      by Google Cloud as a BigQuery public dataset.
     database: bigquery-public-data
     schema: new_york_taxi_trips
     tables:
       - name: tlc_yellow_trips_2022
-        description: Corridas de táxi amarelo (Yellow Cab) registradas em 2022.
+        description: Yellow Cab trip records for 2022.
       - name: tlc_green_trips_2022
-        description: Corridas de táxi verde (Green/Boro Taxi) registradas em 2022.
+        description: Green (Boro) Taxi trip records for 2022.
       - name: taxi_zone_geom
-        description: Tabela de referência das zonas de táxi de NYC (id, nome, borough, geometria).
+        description: NYC taxi zone lookup table (id, name, borough, geometry).

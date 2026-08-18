@@ -21,7 +21,7 @@ unioned as (
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['service_type', 'vendor_id', 'pickup_datetime', 'dropoff_datetime', 'pickup_location_id']) }} as trip_id,
+        {{ dbt_utils.generate_surrogate_key(['service_type', 'vendor_id', 'pickup_datetime', 'dropoff_datetime', 'pickup_location_id', 'dropoff_location_id', 'trip_distance']) }} as trip_id,
         service_type,
         vendor_id,
         pickup_datetime,
@@ -44,10 +44,13 @@ final as (
         date(pickup_datetime) as pickup_date
 
     from unioned
-    -- filtros básicos de qualidade: remove corridas com duração ou distância implausíveis
+    -- basic quality filters: remove trips with implausible duration or distance
     where trip_distance > 0
       and trip_distance < 200
       and timestamp_diff(dropoff_datetime, pickup_datetime, second) between 30 and 21600
+      -- remove financial reversal/void records (same trip, mirrored negative
+      -- amounts), identified during data quality validation
+      and total_amount >= 0
 
 )
 

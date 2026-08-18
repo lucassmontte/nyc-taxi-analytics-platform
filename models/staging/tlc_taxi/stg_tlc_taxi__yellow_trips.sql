@@ -34,6 +34,8 @@ renamed as (
     where pickup_datetime is not null
       and dropoff_datetime is not null
       and dropoff_datetime > pickup_datetime
+      and data_file_year = {{ var('taxi_data_year') }}
+      and data_file_month between {{ var('taxi_start_month') }} and {{ var('taxi_end_month') }}
 
 )
 

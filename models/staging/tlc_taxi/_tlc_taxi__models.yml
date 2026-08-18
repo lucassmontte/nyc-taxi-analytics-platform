@@ -2,42 +2,45 @@ version: 2
 
 models:
   - name: stg_tlc_taxi__yellow_trips
-    description: Corridas de Yellow Taxi limpas e renomeadas, prontas para o union com Green Taxi.
+    description: Cleaned and renamed Yellow Taxi trips, ready to be unioned with Green Taxi.
     columns:
       - name: service_type
-        description: Tipo de serviço ('yellow' ou 'green').
+        description: Service type ('yellow' or 'green').
         tests:
           - accepted_values:
-              values: ['yellow']
+              arguments:
+                values: ['yellow']
       - name: pickup_datetime
         tests:
           - not_null
       - name: payment_type
         tests:
           - accepted_values:
-              values: ['1', '2', '3', '4', '5', '6']
+              arguments:
+                values: ['1', '2', '3', '4', '5', '6']
               config:
                 severity: warn
 
   - name: stg_tlc_taxi__green_trips
-    description: Corridas de Green Taxi limpas e renomeadas, prontas para o union com Yellow Taxi.
+    description: Cleaned and renamed Green Taxi trips, ready to be unioned with Yellow Taxi.
     columns:
       - name: service_type
-        description: Tipo de serviço ('yellow' ou 'green').
+        description: Service type ('yellow' or 'green').
         tests:
           - accepted_values:
-              values: ['green']
+              arguments:
+                values: ['green']
       - name: pickup_datetime
         tests:
           - not_null
 
   - name: stg_tlc_taxi__zones
-    description: Zonas de táxi de NYC (dimensão de referência geográfica).
+    description: NYC taxi zones (geographic reference dimension).
     columns:
       - name: zone_id
-        description: Identificador único da zona.
+        description: Unique zone identifier.
         tests:
           - unique
           - not_null
       - name: borough
-        description: Distrito (borough) ao qual a zona pertence.
+        description: Borough the zone belongs to.

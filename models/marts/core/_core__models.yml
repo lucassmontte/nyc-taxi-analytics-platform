@@ -3,12 +3,14 @@ version: 2
 models:
   - name: fct_trips
     description: >
-      Tabela fato com uma linha por corrida de táxi (Yellow + Green), particionada
-      mensalmente por pickup_date e clusterizada por service_type e pickup_location_id
-      para otimizar custo e performance de consultas no BigQuery.
+      Fact table with one row per taxi trip (Yellow + Green), clustered by
+      pickup_date, service_type and pickup_location_id to optimize query
+      performance and cost in BigQuery. Materialized as a view due to
+      BigQuery Sandbox storage constraints (see README for details);
+      physical object name is fct_taxi_trips.
     columns:
       - name: trip_id
-        description: Chave substituta (surrogate key) única da corrida.
+        description: Unique surrogate key for the trip.
         tests:
           - unique
           - not_null
@@ -16,26 +18,30 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['yellow', 'green']
+              arguments:
+                values: ['yellow', 'green']
       - name: pickup_location_id
         tests:
           - relationships:
-              to: ref('dim_zone')
-              field: zone_id
+              arguments:
+                to: ref('dim_zone')
+                field: zone_id
               config:
                 severity: warn
       - name: dropoff_location_id
         tests:
           - relationships:
-              to: ref('dim_zone')
-              field: zone_id
+              arguments:
+                to: ref('dim_zone')
+                field: zone_id
               config:
                 severity: warn
       - name: payment_type
         tests:
           - relationships:
-              to: ref('dim_payment_type')
-              field: payment_type_id
+              arguments:
+                to: ref('dim_payment_type')
+                field: payment_type_id
               config:
                 severity: warn
       - name: total_amount
@@ -43,7 +49,7 @@ models:
           - not_null
 
   - name: dim_zone
-    description: Dimensão de zonas geográficas de táxi de NYC.
+    description: NYC taxi geographic zone dimension.
     columns:
       - name: zone_id
         tests:
@@ -51,7 +57,7 @@ models:
           - not_null
 
   - name: dim_date
-    description: Dimensão de datas cobrindo todo o ano de 2022.
+    description: Date dimension covering the analyzed period (Jan-Mar 2022).
     columns:
       - name: date_day
         tests:
@@ -59,7 +65,7 @@ models:
           - not_null
 
   - name: dim_payment_type
-    description: Dimensão estática dos tipos de pagamento, baseada no dicionário oficial da TLC.
+    description: Static payment type dimension, based on the official TLC data dictionary.
     columns:
       - name: payment_type_id
         tests:
